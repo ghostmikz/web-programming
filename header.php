@@ -7,5 +7,6 @@
         <option value="../lab04/poll.php" <?= $lab == "lab04" ? "selected" : "" ?>>Lab 4</option>
         <option value="../lab05/list.php" <?= $lab == "lab05" ? "selected" : "" ?>>Lab 5</option>
         <option value="../lab06/badlogin.php" <?= $lab == "lab06" ? "selected" : "" ?>>Lab 6</option>
+        <option value="../lab07/goodlogin.php" <?= $lab == "lab07" ? "selected" : "" ?>>Lab 7</option>
     </select>
 </div>

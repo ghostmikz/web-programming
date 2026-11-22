@@ -1,0 +1,68 @@
+.pet .menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e3e8ef;
+}
+
+.pet .menu .links {
+    display: flex;
+    gap: 6px;
+}
+
+.pet .menu .links a {
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #2f4f7a;
+}
+
+.pet .menu .links a:hover {
+    background-color: #eef1f5;
+}
+
+.pet .menu .user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pet .menu .logout {
+    padding: 6px 14px;
+    border-radius: 4px;
+    background-color: #2f4f7a;
+    color: white;
+    text-decoration: none;
+}
+
+.pet .menu .logout:hover {
+    background-color: #3d6399;
+}
+
+.pet .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 30px;
+}
+
+.pet .grid label {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+}
+
+.pet .msg {
+    color: red;
+}
+
+.pet .err {
+    color: red;
+    font-size: 11px;
+}
+
+.pet .menu .user span {
+    font-weight: bold;
+}
