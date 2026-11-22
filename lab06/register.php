@@ -5,9 +5,9 @@ include "db.php";
 $msg = "";
 
 if (isset($_POST["name"])) {
-    $name = $_POST["name"];
-    $owner = $_POST["owner"];
-    $type = $_POST["type"];
+    $name = mysqli_real_escape_string($conn, $_POST["name"]);
+    $owner = mysqli_real_escape_string($conn, $_POST["owner"]);
+    $type = mysqli_real_escape_string($conn, $_POST["type"]);
     $gender = $_POST["gender"];
     $birth = $_POST["birth"];
 
@@ -30,7 +30,7 @@ if (isset($_POST["name"])) {
     <h3>PET Registration (эмзэг)</h3>
     <form action="register.php" method="post">
         <div class="grid">
-            <label>Name:<input type="text" name="name" maxlength="50" required></label>
+            <label>Name:<input type="text" name="name" maxlength="200" required></label>
             <label>Owner:<input type="text" name="owner" maxlength="20" required></label>
             <label>Type:
                 <select name="type">

@@ -32,7 +32,7 @@ if (isset($_POST["petid"])) {
     <form action="edit.php" method="post">
         <input type="hidden" name="petid" value="<?= $petid ?>">
         <div class="grid">
-            <label>Name:<input type="text" name="name" maxlength="50" required value="<?= $_REQUEST["name"] ?? "" ?>"></label>
+            <label>Name:<input type="text" name="name" maxlength="200" required value="<?= $_REQUEST["name"] ?? "" ?>"></label>
             <label>Owner:<input type="text" name="owner" maxlength="20" required value="<?= $_REQUEST["owner"] ?? "" ?>"></label>
             <label>Type:<input type="text" name="type" maxlength="20" required value="<?= $_REQUEST["type"] ?? "" ?>"></label>
             <label>Gender:

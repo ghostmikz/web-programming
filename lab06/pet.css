@@ -1,18 +1,56 @@
 .pet .menu {
     display: flex;
-    gap: 120px;
-    margin-bottom: 20px;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #d7dde6;
+}
+
+.pet .menu a {
+    padding: 7px 14px;
+    background-color: #fff;
+    color: #2f4f7a;
+    text-decoration: none;
+    border: 1px solid #c5cedb;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.pet .menu a:hover {
+    background-color: #2f4f7a;
+    color: #fff;
+    border-color: #2f4f7a;
+}
+
+.pet .menu .right {
+    margin-left: auto;
+    font-weight: bold;
+    color: #2f4f7a;
+    font-size: 13px;
+}
+
+.pet .menu a.logout {
+    background-color: #2f4f7a;
+    color: #fff;
+    border-color: #2f4f7a;
+}
+
+.pet .menu a.logout:hover {
+    background-color: #7a2f2f;
+    border-color: #7a2f2f;
 }
 
 .pet .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px 30px;
+    gap: 10px 30px;
 }
 
 .pet .grid label {
     display: flex;
     flex-direction: column;
+    gap: 4px;
     font-size: 12px;
 }
 
@@ -23,9 +61,4 @@
 .pet .err {
     color: red;
     font-size: 11px;
-}
-
-.pet .menu span {
-    margin-left: auto;
-    font-weight: bold;
 }

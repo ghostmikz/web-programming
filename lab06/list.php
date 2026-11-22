@@ -20,9 +20,9 @@ $result = mysqli_query($conn, "SELECT * FROM pet");
         <tr><th>Name</th><th>Owner</th><th>Gender</th><th>Type</th><th>Birth</th><th>Action</th></tr>
         <?php
         while ($r = mysqli_fetch_assoc($result)) {
-            $edit = "edit.php?petid=$r[petid]&name=" . urlencode($r["name"]) . "&owner=" . urlencode($r["owner"]) . "&gender=$r[gender]&type=" . urlencode($r["type"]) . "&birth=$r[birth]";
+            $params = "petid=$r[petid]&name=" . urlencode($r["name"]) . "&owner=" . urlencode($r["owner"]) . "&gender=$r[gender]&type=" . urlencode($r["type"]) . "&birth=$r[birth]";
             echo "<tr><td>$r[name]</td><td>$r[owner]</td><td>$r[gender]</td><td>$r[type]</td><td>$r[birth]</td>";
-            echo "<td><a href='delete.php?petid=$r[petid]' onclick=\"return confirm('Delete?')\">Delete</a>, <a href='$edit'>Edit</a></td></tr>";
+            echo "<td><a href='delete.php?petid=$r[petid]' onclick=\"return confirm('Delete?')\">Delete</a>, <a href='edit.php?$params'>Edit (weak)</a>, <a href='goodedit.php?$params'>Edit (safe)</a></td></tr>";
         }
         ?>
     </table>
