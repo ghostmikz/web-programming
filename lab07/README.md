@@ -10,6 +10,8 @@ Lab06-ийн `good*` хуудсуудад серверийн тал дээр Red
   (цэвэр PHP сан) ашиглав. `composer require predis/predis` →
   `vendor/` дотор байна, нэмэлт extension шаардахгүй.
 - Redis ажиллаж буйг шалгах: `redis-cli ping` → `PONG`.
+- Туршилтын өгөгдөл: `/opt/lampp/bin/mysql -uroot webprogramming < pet.sql`
+  (`pet` хүснэгтийг **хоослоод** 11 жишээ амьтан нэмнэ).
 
 ## Хэрхэн ажилладаг
 
