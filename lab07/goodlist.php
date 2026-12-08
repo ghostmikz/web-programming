@@ -7,8 +7,9 @@ include "cache.php";
 $source = "MYSQL";
 $key = "pet:list";
 $rows = null;
+$useCache = ($_GET["cache"] ?? "") !== "off";
 
-if ($cache) {
+if ($cache && $useCache) {
     $cached = $cache->get($key);
     if ($cached !== null) {
         $rows = json_decode($cached, true);
@@ -22,7 +23,7 @@ if ($rows === null) {
     while ($r = mysqli_fetch_assoc($result)) {
         $rows[] = $r;
     }
-    if ($cache) {
+    if ($cache && $useCache) {
         $cache->setex($key, 60, json_encode($rows));
     }
 }

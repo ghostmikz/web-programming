@@ -8,8 +8,9 @@ $search = $_GET["search"] ?? "";
 $source = "MYSQL";
 $rows = null;
 $key = "pet:search:" . $search;
+$useCache = ($_GET["cache"] ?? "") !== "off";
 
-if ($search !== "" && $cache) {
+if ($search !== "" && $cache && $useCache) {
     $cached = $cache->get($key);
     if ($cached !== null) {
         $rows = json_decode($cached, true);
@@ -27,7 +28,7 @@ if ($rows === null) {
     while ($r = mysqli_fetch_assoc($result)) {
         $rows[] = $r;
     }
-    if ($search !== "" && $cache) {
+    if ($search !== "" && $cache && $useCache) {
         $cache->setex($key, 600, json_encode($rows));
     }
 }

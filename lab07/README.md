@@ -51,3 +51,32 @@ Redis-ийн санах ой дүүрэх үед аль түлхүүрийг х�
   ```
   `redis-cli info stats`-аас `keyspace_hits` / `keyspace_misses`-р хандалтыг
   тоолж болно.
+
+## Ачааллын тест — 50 хэрэглэгч (MySQL vs Redis)
+
+`goodlist.php` ба `goodsearch.php`-д `?cache=off` нэмбэл кээшийг алгасаж
+шууд MySQL-ээс уншина. Ингэснээр нэг хуудсыг хоёр аргаар харьцуулна.
+
+- `bench/bench.js` — 50 тусдаа хэрэглэгч нэвтэрч, зэрэг хүсэлт илгээнэ (Node 18+):
+  ```
+  node bench/bench.js 50 20
+  PASS=123 ONLY=search SEARCH=Pet4999 node bench/bench.js 50 20
+  ```
+  `PASS` — admin@test.mn-ийн нууц үг, `ONLY=search` — зөвхөн хайлтыг шалгана.
+- `bench/big-pets.sql` — `pet` хүснэгтэд 50000 мөр нэмнэ. Буцаахдаа `pet.sql`-г ажиллуулна.
+- `bench/lab07.postman_collection.json` — Postman-д Import хийгээд
+  Run collection → Performance → 50 virtual users.
+
+Үр дүн (50 хэрэглэгч × 20 хүсэлт = 1000 хүсэлт):
+
+| Тест | Дундаж | p95 | Хүсэлт/сек |
+|---|---|---|---|
+| 11 мөр, Search - MySQL | 53 ms | 87 ms | 895 |
+| 11 мөр, Search - Redis | 52 ms | 94 ms | 926 |
+| 50011 мөр, Search - MySQL | 207 ms | 321 ms | 203 |
+| 50011 мөр, Search - Redis | 57 ms | 88 ms | 841 |
+
+Дүгнэлт: өгөгдөл бага үед MySQL ч хурдан тул ялгаа бараг алга. 50000 мөр
+дээр `LIKE '%...%'` хайлт бүх мөрийг шалгах тул MySQL удааширч, Redis
+ойролцоогоор **4 дахин** олон хүсэлт/сек даана. Бүх 50000 мөрийг нэг List
+хуудсанд гаргахад (21MB) аль аль нь удаан тул кээш биш pagination хэрэгтэй.
