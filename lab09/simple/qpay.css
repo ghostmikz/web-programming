@@ -1,0 +1,32 @@
+.qpay .menu {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 20px;
+}
+
+.qpay .qr {
+    width: 220px;
+    display: block;
+}
+
+.qpay .banks {
+    display: grid;
+    grid-template-columns: repeat(6, 44px);
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.qpay .banks img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+}
+
+.qpay .msg {
+    color: red;
+}
+
+.qpay .paid {
+    color: green;
+    font-weight: bold;
+}

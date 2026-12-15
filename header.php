@@ -8,5 +8,7 @@
         <option value="../lab05/list.php" <?= $lab == "lab05" ? "selected" : "" ?>>Lab 5</option>
         <option value="../lab06/badlogin.php" <?= $lab == "lab06" ? "selected" : "" ?>>Lab 6</option>
         <option value="../lab07/goodlogin.php" <?= $lab == "lab07" ? "selected" : "" ?>>Lab 7</option>
+        <option value="http://localhost:8000/student">Lab 8</option>
+        <option value="../lab09/shop.php" <?= $lab == "lab09" ? "selected" : "" ?>>Lab 9</option>
     </select>
 </div>
