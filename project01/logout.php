@@ -10,9 +10,9 @@ if (!empty($_SESSION["cart"])) {
 session_destroy();
 
 if ($customer != "") {
-    echo "Thanks for shopping with BuyOnline, your customer id is $customer";
+    echo "BuyOnline-аар үйлчлүүлсэнд баярлалаа. Таны хэрэглэгчийн ID: $customer";
 } else if ($manager != "") {
-    echo "Thanks for using BuyOnline, your manager id is $manager";
+    echo "BuyOnline-г ашигласанд баярлалаа. Таны менежерийн ID: $manager";
 } else {
-    echo "You are not logged in";
+    echo "Та нэвтрээгүй байна";
 }

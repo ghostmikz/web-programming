@@ -5,7 +5,7 @@ $id = trim($_POST["managerid"] ?? "");
 $password = trim($_POST["password"] ?? "");
 
 if ($id == "" || $password == "") {
-    echo "Please enter your manager id and password";
+    echo "Менежерийн ID болон нууц үгээ оруулна уу";
     exit;
 }
 
@@ -17,4 +17,4 @@ foreach (file(DATA . "manager.txt", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINE
         exit;
     }
 }
-echo "Invalid manager id or password";
+echo "ID эсвэл нууц үг буруу байна";

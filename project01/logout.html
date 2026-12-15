@@ -1,17 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
     <meta charset="UTF-8">
-    <title>Logout</title>
+    <title>Гарах</title>
     <link rel="stylesheet" href="project.css">
     <script src="ajax.js"></script>
     <script src="logout.js"></script>
 </head>
 <body>
+    <div class="header">
+        <select onchange="location.href = this.value">
+            <optgroup label="Лабораторийн ажил">
+                <option value="../lab01/convert.php">Lab 1</option>
+                <option value="../lab02/login_form.php">Lab 2</option>
+                <option value="../lab03/convert_lab03.php">Lab 3</option>
+                <option value="../lab04/poll.php">Lab 4</option>
+                <option value="../lab05/list.php">Lab 5</option>
+                <option value="../lab06/badlogin.php">Lab 6</option>
+                <option value="../lab07/goodlogin.php">Lab 7</option>
+                <option value="http://localhost:8000/student">Lab 8</option>
+            </optgroup>
+            <optgroup label="Бие даалт">
+                <option value="../project01/buyonline.html" selected>Бие даалт 1: BuyOnline</option>
+                <option value="../project02/">Бие даалт 2: Онлайн номын сан</option>
+            </optgroup>
+            <optgroup label="Нэмэлт оноо">
+                <option value="../bonus/shop.php">QPay төлбөр</option>
+            </optgroup>
+        </select>
+    </div>
     <div class="content">
-        <h3>Logout</h3>
+        <h3>Гарах</h3>
         <p id="msg"></p>
-        <p><a href="buyonline.html">Back to BuyOnline</a></p>
+        <p><a href="buyonline.html">Нүүр хуудас руу буцах</a></p>
     </div>
 </body>
 </html>

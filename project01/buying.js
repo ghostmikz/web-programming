@@ -27,12 +27,12 @@ function cartAction(action, number) {
         var cart = xhr.responseXML.documentElement;
         showCart(cart);
         loadCatalog();
-        showMsg(cart.getAttribute("confirmed") ? "Your purchase has been confirmed and total amount due to pay is $" + cart.getAttribute("confirmed") : "");
+        showMsg(cart.getAttribute("confirmed") ? "Худалдан авалт баталгаажлаа. Төлөх дүн: " + cart.getAttribute("confirmed") + "₮" : "");
         if (cart.getAttribute("unavailable")) {
-            alert("Sorry, this item is not available for sale");
+            alert("Уучлаарай, энэ бараа дууссан байна");
         }
         if (cart.getAttribute("cancelled")) {
-            alert("Your purchase request has been cancelled, welcome to shop next time");
+            alert("Худалдан авалт цуцлагдлаа. Дараа дахин ирээрэй");
         }
     });
 }
@@ -60,14 +60,14 @@ function showCart(cart) {
     var items = cart.getElementsByTagName("item");
     box.textContent = "";
     if (items.length == 0) {
-        box.textContent = "The cart is empty.";
+        box.textContent = "Сагс хоосон байна.";
         return;
     }
 
     var table = document.createElement("table");
     table.border = "1";
     var head = table.insertRow(-1);
-    var titles = ["Item Number", "Price", "Quantity", "Remove"];
+    var titles = ["Дугаар", "Үнэ", "Тоо", "Хасах"];
     for (var i = 0; i < titles.length; i++) {
         var th = document.createElement("th");
         th.textContent = titles[i];
@@ -79,17 +79,17 @@ function showCart(cart) {
     }
 
     var total = table.insertRow(-1);
-    var label = addCell(total, "Total:");
+    var label = addCell(total, "Нийт:");
     label.colSpan = 3;
     label.className = "right";
-    addCell(total, "$" + cart.getAttribute("total"));
+    addCell(total, cart.getAttribute("total") + "₮");
 
     var actions = table.insertRow(-1);
     actions.className = "actions";
-    var buttons = addCell(actions, makeButton("Confirm Purchase", function () { cartAction("confirm"); }));
+    var buttons = addCell(actions, makeButton("Худалдан авах", function () { cartAction("confirm"); }));
     buttons.colSpan = 4;
     buttons.appendChild(document.createTextNode(" "));
-    buttons.appendChild(makeButton("Cancel Purchase", function () { cartAction("cancel"); }));
+    buttons.appendChild(makeButton("Цуцлах", function () { cartAction("cancel"); }));
     box.appendChild(table);
 }
 
@@ -97,7 +97,7 @@ function addRow(table, item) {
     var number = text(item, "number");
     var row = table.insertRow(-1);
     addCell(row, number);
-    addCell(row, "$" + text(item, "price"));
+    addCell(row, text(item, "price") + "₮");
     addCell(row, text(item, "quantity"));
-    addCell(row, makeButton("Remove from the cart", function () { removeFromCart(number); }));
+    addCell(row, makeButton("Сагснаас хасах", function () { removeFromCart(number); }));
 }

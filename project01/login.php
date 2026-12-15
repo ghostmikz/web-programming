@@ -5,7 +5,7 @@ $email = trim($_POST["email"] ?? "");
 $password = $_POST["password"] ?? "";
 
 if ($email == "" || $password == "") {
-    echo "Please enter your email address and password";
+    echo "Имэйл хаяг болон нууц үгээ оруулна уу";
     exit;
 }
 
@@ -17,4 +17,4 @@ foreach ($xml->customer as $c) {
         exit;
     }
 }
-echo "Invalid email address or password";
+echo "Имэйл эсвэл нууц үг буруу байна";

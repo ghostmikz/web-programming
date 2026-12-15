@@ -19,15 +19,15 @@ foreach ($xml->customer as $c) {
 }
 
 if ($email == "" || $firstname == "" || $surname == "" || $password == "" || $password2 == "") {
-    echo "Please fill in all fields except the phone number";
+    echo "Утаснаас бусад бүх талбарыг бөглөнө үү";
 } else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    echo "Email address is not valid";
+    echo "Имэйл хаяг буруу байна";
 } else if ($password != $password2) {
-    echo "The two passwords are not the same";
+    echo "Хоёр нууц үг таарахгүй байна";
 } else if ($phone != "" && !preg_match('/^(\(0\d\)\d{8}|0\d \d{8})$/', $phone)) {
-    echo "Phone number must look like (0d)dddddddd or 0d dddddddd";
+    echo "Утасны дугаар (0d)dddddddd эсвэл 0d dddddddd хэлбэртэй байна";
 } else if ($used) {
-    echo "This email address is already registered";
+    echo "Энэ имэйл хаяг бүртгэлтэй байна";
 } else {
     $id = next_id($xml, "customer/id");
     $customer = $xml->addChild("customer");
@@ -38,5 +38,5 @@ if ($email == "" || $firstname == "" || $surname == "" || $password == "" || $pa
     $customer->password = password_hash($password, PASSWORD_DEFAULT);
     $customer->phone = $phone;
     save_xml($xml, "customer.xml");
-    echo "Registration successful. Your customer id is: $id";
+    echo "Амжилттай бүртгэгдлээ. Таны хэрэглэгчийн ID: $id";
 }

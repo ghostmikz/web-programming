@@ -15,7 +15,7 @@ if (isset($_POST["process"])) {
         unset($item[0]);
     }
     save_xml($xml, "goods.xml");
-    echo "The sold items have been processed";
+    echo "Зарагдсан бараа боловсруулагдлаа";
 } else {
     echo transform_goods("processing.xsl");
 }

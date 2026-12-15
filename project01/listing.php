@@ -2,7 +2,7 @@
 include "common.php";
 
 if (!isset($_SESSION["manager"])) {
-    echo "Please log in first";
+    echo "Эхлээд нэвтэрнэ үү";
     exit;
 }
 
@@ -12,11 +12,11 @@ $quantity = trim($_POST["quantity"] ?? "");
 $description = trim($_POST["description"] ?? "");
 
 if ($name == "" || $price == "" || $quantity == "" || $description == "") {
-    echo "Please fill in all fields";
+    echo "Бүх талбарыг бөглөнө үү";
 } else if (!is_numeric($price) || $price <= 0) {
-    echo "Item price must be a number greater than 0";
+    echo "Үнэ 0-ээс их тоо байна";
 } else if (!ctype_digit($quantity) || $quantity == 0) {
-    echo "Item quantity must be a whole number greater than 0";
+    echo "Тоо ширхэг 0-ээс их бүхэл тоо байна";
 } else {
     $lock = lock_file("goods.xml");
     $xml = load_xml("goods.xml", "goods");
@@ -30,5 +30,5 @@ if ($name == "" || $price == "" || $quantity == "" || $description == "") {
     $item->hold = 0;
     $item->sold = 0;
     save_xml($xml, "goods.xml");
-    echo "The item has been listed in the system, and the item number is: $number";
+    echo "Бараа бүртгэгдлээ. Барааны дугаар: $number";
 }
