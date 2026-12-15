@@ -8,7 +8,7 @@ class Mailer
         $c = App::$config['mail'];
         if ($c['gmail_user'] === '' || $c['gmail_app_password'] === '') {
             $line = date('Y-m-d H:i:s') . " | $to | $subject\n" . html_entity_decode(strip_tags(str_replace('<br>', "\n", $html))) . "\n\n";
-            file_put_contents(__DIR__ . '/../../storage/mail.log', $line, FILE_APPEND);
+            file_put_contents(__DIR__ . '/../storage/mail.log', $line, FILE_APPEND);
             return true;
         }
 

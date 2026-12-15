@@ -21,7 +21,7 @@ class Cache
 
     private static function file(string $key): string
     {
-        return __DIR__ . '/../../storage/cache/' . md5($key) . '.json';
+        return __DIR__ . '/../storage/cache/' . md5($key) . '.json';
     }
 
     public static function get(string $key)
@@ -67,7 +67,7 @@ class Cache
             }
             return;
         }
-        foreach (glob(__DIR__ . '/../../storage/cache/*.json') as $f) {
+        foreach (glob(__DIR__ . '/../storage/cache/*.json') as $f) {
             unlink($f);
         }
     }

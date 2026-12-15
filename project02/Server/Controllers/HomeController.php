@@ -23,7 +23,7 @@ class HomeController extends Controller
     {
         [$q, $field, $books, $hit] = $this->query();
         ob_start();
-        require __DIR__ . '/../views/home/_results.php';
+        require __DIR__ . '/../../Client/Pages/home/_results.php';
         $html = ob_get_clean();
         $this->json(['html' => $html, 'count' => count($books), 'source' => ($hit ? Cache::driver() . ' cache' : 'MySQL')]);
     }

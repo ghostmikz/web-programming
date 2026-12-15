@@ -47,6 +47,6 @@
     </form>
 </section>
 <figure class="auth-photo">
-    <img src="public/img/books-1150.jpg" srcset="public/img/books-760.jpg 760w, public/img/books-1150.jpg 1150w" sizes="(max-width: 860px) 100vw, 45vw" width="1150" height="1642" alt="Овоолсон номнууд" data-source="commons" data-subject="books">
+    <img src="Client/wwwroot/img/books-1150.jpg" srcset="Client/wwwroot/img/books-760.jpg 760w, Client/wwwroot/img/books-1150.jpg 1150w" sizes="(max-width: 860px) 100vw, 45vw" width="1150" height="1642" alt="Овоолсон номнууд" data-source="commons" data-subject="books">
 </figure>
 </div>

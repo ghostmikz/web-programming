@@ -5,11 +5,11 @@ session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
 require __DIR__ . '/vendor/autoload.php';
-require __DIR__ . '/app/core/helpers.php';
+require __DIR__ . '/Framework/helpers.php';
 
 spl_autoload_register(function ($class) {
-    foreach (['core', 'controllers', 'models'] as $dir) {
-        $file = __DIR__ . "/app/$dir/$class.php";
+    foreach (['Framework', 'Server/Controllers', 'BusinessLogic'] as $dir) {
+        $file = __DIR__ . "/$dir/$class.php";
         if (is_file($file)) {
             require $file;
             return;

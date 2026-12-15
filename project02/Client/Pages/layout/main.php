@@ -26,14 +26,15 @@ $roleNames = ['member' => 'Гишүүн', 'worker' => 'Ажилтан', 'manager
     <script>document.documentElement.classList.add("js")</script>
     <meta name="csrf" content="<?= Csrf::token() ?>">
     <title><?= e($title ?? 'Онлайн номын сан') ?> - Онлайн номын сан</title>
-    <link rel="preload" href="public/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="public/css/fonts.css?v=<?= filemtime(__DIR__ . '/../../../public/css/fonts.css') ?>">
-    <link rel="stylesheet" href="public/css/style.css?v=<?= filemtime(__DIR__ . '/../../../public/css/style.css') ?>">
+    <link rel="preload" href="Client/wwwroot/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="Client/wwwroot/css/fonts.css?v=<?= filemtime(__DIR__ . '/../../wwwroot/css/fonts.css') ?>">
+    <link rel="stylesheet" href="Client/wwwroot/css/style.css?v=<?= filemtime(__DIR__ . '/../../wwwroot/css/style.css') ?>">
 </head>
 <body<?= $user ? ' data-notify="' . e(App::url('notify')) . '"' : '' ?>>
 <header class="topbar">
     <div class="topbar-inner">
         <a class="brand" href="<?= App::url('home') ?>">Онлайн номын сан</a>
+        <?php include __DIR__ . '/../../../../header.php'; ?>
         <nav id="main-nav">
             <span class="nav-ink" aria-hidden="true"></span>
             <?php foreach ($nav as [$r, $label]): ?>
@@ -77,6 +78,6 @@ $roleNames = ['member' => 'Гишүүн', 'worker' => 'Ажилтан', 'manager
         <span class="credits">Зураг: <a href="https://commons.wikimedia.org/wiki/File:Close-up_of_stacked_books._(51539890528).jpg">Nenad Stojkovic</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> &middot; Номын хавтас: <a href="https://openlibrary.org">Open Library</a></span>
     </div>
 </footer>
-<script src="public/js/app.js?v=<?= filemtime(__DIR__ . '/../../../public/js/app.js') ?>"></script>
+<script src="Client/wwwroot/js/app.js?v=<?= filemtime(__DIR__ . '/../../wwwroot/js/app.js') ?>"></script>
 </body>
 </html>

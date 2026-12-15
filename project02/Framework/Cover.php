@@ -1,7 +1,7 @@
 <?php
 class Cover
 {
-    private const DIR = __DIR__ . '/../../public/covers/';
+    private const DIR = __DIR__ . '/../Client/wwwroot/covers/';
     private const MAX_BYTES = 2 * 1024 * 1024;
     private const MAX_WIDTH = 600;
 
@@ -48,6 +48,6 @@ class Cover
 
     public static function url(?string $name): ?string
     {
-        return $name && preg_match('/^[a-f0-9]{24}\.jpg$/', $name) ? 'public/covers/' . $name : null;
+        return $name && preg_match('/^[a-f0-9]{24}\.jpg$/', $name) ? 'Client/wwwroot/covers/' . $name : null;
     }
 }

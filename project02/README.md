@@ -6,8 +6,8 @@ PHP 8 + MySQL (MariaDB), MVC бүтэцтэй, фрэймворкгүй.
 ## Ажиллуулах
 
 1. `sudo /opt/lampp/lampp start`
-2. Өгөгдлийн сан үүсгэх: `/opt/lampp/bin/mysql -uroot < database/library.sql` (эсвэл phpMyAdmin-аар import)
-   - Демо өгөгдөл нэмэх: `/opt/lampp/bin/mysql -uroot < database/demo-data.sql` болон `cp database/demo-covers/*.jpg public/covers/`
+2. Өгөгдлийн сан үүсгэх: `/opt/lampp/bin/mysql -uroot < Database/library.sql` (эсвэл phpMyAdmin-аар import)
+   - Демо өгөгдөл нэмэх: `/opt/lampp/bin/mysql -uroot < Database/demo-data.sql` болон `cp Database/demo-covers/*.jpg Client/wwwroot/covers/`
 3. Нээх: <http://localhost/lab/project02/>
 4. (Сонголтоор) Redis ажиллаж байвал кэш Redis-д, үгүй бол `storage/cache/` файлд хадгалагдана.
 
@@ -77,15 +77,23 @@ return ['mail' => ['gmail_user' => 'таны@gmail.com', 'gmail_app_password' =>
 ## Бүтэц (MVC)
 
 ```
-index.php              Front controller (?r=route -> Controller::action)
-config.php             Тохиргоо, дүрмийн тоонууд
-app/core/              App (PDO), Controller, Auth, Csrf, Validator, Mailer, Cache, helpers
-app/models/            Book, Member, Staff, Reservation, Rental, Transaction, Notification
-app/controllers/       Home, Auth, Member, Staff, Manager, Notify
-app/views/             Хуудаснуудын HTML загвар
-public/css, public/js  Загвар, AJAX хайлт, баталгаажуулалт, мэдэгдэл
-database/library.sql   Схем + жишээ өгөгдөл
+index.php                Эхлэх цэг: ?r=route -> Controller::action
+config.php               Тохиргоо, дүрмийн тоонууд
+
+Client/                  View давхарга (хэрэглэгчийн харах хэсэг)
+  Pages/                 Хуудаснуудын HTML загвар (auth, home, member, staff, manager, layout)
+  wwwroot/               css, js, fonts, img, covers (браузерт шууд ачаалагдана)
+
+Server/                  Controller давхарга
+  Controllers/           Home, Auth, Member, Staff, Manager, Notify
+
+BusinessLogic/           Model давхарга: Book, Member, Staff, Reservation, Rental, Transaction, Notification
+Framework/               Нийтлэг код: App (PDO), Controller, Auth, Csrf, Validator, Mailer, Cache, Cover, helpers
+Database/                library.sql (схем), demo-data.sql (демо өгөгдөл)
+storage/                 Кэш, mail.log
 ```
+
+Хүсэлтийн зам: `index.php?r=books` -> `Server/Controllers/ManagerController::books()` -> `BusinessLogic/Book.php` (MySQL) -> `Client/Pages/manager/books.php`
 
 ## Өгөгдлийн сан (3NF)
 
@@ -101,7 +109,7 @@ database/library.sql   Схем + жишээ өгөгдөл
 | Шаардлага | Хэрэгжүүлэлт |
 |---|---|
 | Нэвтрэлт | Гишүүн, ажилтан, менежер гэсэн 3 түвшин; эрхээс хамаарч цэс, хуудас өөр |
-| Баталгаажуулалт | JS (`public/js/app.js`) болон PHP (`Validator.php`) хоёр талд: РД, утас, мэйл, нууц үг, ISBN гэх мэт |
+| Баталгаажуулалт | JS (`Client/wwwroot/js/app.js`) болон PHP (`Validator.php`) хоёр талд: РД, утас, мэйл, нууц үг, ISBN гэх мэт |
 | Гүйцэтгэл | AJAX хайлт (хуудас дахин ачаалахгүй) + хайлтын үр дүнг Redis/файл кэшд 5 минут хадгална, өөрчлөлт орвол цэвэрлэнэ |
 | Аюулгүй байдал | PDO prepared statement (SQL injection), `htmlspecialchars` (XSS), CSRF token, `password_hash`, session fixation хамгаалалт, HttpOnly cookie, нэвтрэх оролдлогын хязгаар, `.htaccess`-ээр дотоод хавтас хаалттай |
 | Мэйл | PHPMailer + Gmail SMTP: бүртгэл баталгаажуулах, сунгах хүсэлтийн хариу |

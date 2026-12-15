@@ -6,8 +6,8 @@ class Controller
         extract($data);
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
-        $viewFile = __DIR__ . "/../views/$view.php";
-        require __DIR__ . '/../views/layout/main.php';
+        $viewFile = __DIR__ . "/../Client/Pages/$view.php";
+        require __DIR__ . '/../Client/Pages/layout/main.php';
     }
 
     protected function json(array $data): void

@@ -529,3 +529,5 @@ th { background: transparent !important; }
     .bell-list { width: calc(100vw - 32px); right: -60px; }
     .footer-inner { padding: 20px 16px; }
 }
+
+.topbar .header select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
