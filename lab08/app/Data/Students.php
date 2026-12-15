@@ -2,10 +2,6 @@
 
 namespace App\Data;
 
-/**
- * Part 1: students kept in a plain PHP array (no database).
- * Names and details below are sample data, replace with real ones if needed.
- */
 class Students
 {
     public static function all(): array

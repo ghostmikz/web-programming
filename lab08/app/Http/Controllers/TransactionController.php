@@ -39,8 +39,6 @@ class TransactionController extends Controller
         ]);
 
         $error = DB::transaction(function () use ($data) {
-            // Lock both rows in one query, always in the same order, so two opposite
-            // transfers running at once cannot wait on each other forever (deadlock).
             $accounts = Account::whereIn('account_number', [$data['transaction_from'], $data['transaction_to']])
                 ->orderBy('account_number')
                 ->lockForUpdate()
