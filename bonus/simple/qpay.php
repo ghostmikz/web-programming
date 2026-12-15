@@ -3,7 +3,7 @@ define("QPAY_URL", "https://merchant-sandbox.qpay.mn/v2");
 define("QPAY_USER", "TEST_MERCHANT");
 define("QPAY_PASS", "123456");
 define("QPAY_INVOICE_CODE", "TEST_INVOICE");
-define("QPAY_CALLBACK", "http://localhost/lab/lab09/simple/callback.php");
+define("QPAY_CALLBACK", "http://localhost/lab/bonus/simple/callback.php");
 
 if (session_status() == PHP_SESSION_NONE) {
     session_start();

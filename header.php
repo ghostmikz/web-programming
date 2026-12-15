@@ -9,6 +9,6 @@
         <option value="../lab06/badlogin.php" <?= $lab == "lab06" ? "selected" : "" ?>>Lab 6</option>
         <option value="../lab07/goodlogin.php" <?= $lab == "lab07" ? "selected" : "" ?>>Lab 7</option>
         <option value="http://localhost:8000/student">Lab 8</option>
-        <option value="../lab09/shop.php" <?= $lab == "lab09" ? "selected" : "" ?>>Lab 9</option>
+        <option value="../bonus/shop.php" <?= $lab == "bonus" ? "selected" : "" ?>>Bonus: QPay</option>
     </select>
 </div>

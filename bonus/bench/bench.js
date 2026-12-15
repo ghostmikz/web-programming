@@ -1,5 +1,5 @@
 const { execSync } = require("child_process");
-const BASE = "http://localhost/lab/lab09";
+const BASE = "http://localhost/lab/bonus";
 const LEVELS = (process.argv[2] || "10,25,50").split(",").map(Number);
 const POLLS = Number(process.env.POLLS || 2);
 const MYSQL = process.env.MYSQL || "/opt/lampp/bin/mysql";

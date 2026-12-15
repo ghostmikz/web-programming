@@ -33,7 +33,7 @@ $invoice = qpay_request("POST", "/invoice", [
     "invoice_receiver_code" => "terminal",
     "invoice_description" => "Захиалга #$orderid",
     "amount" => $total,
-    "callback_url" => "http://localhost/lab/lab09/callback.php?id=$orderid"
+    "callback_url" => "http://localhost/lab/bonus/callback.php?id=$orderid"
 ]);
 
 if (!isset($invoice["invoice_id"])) {
